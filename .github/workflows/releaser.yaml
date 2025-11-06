@@ -1,16 +1,6 @@
 name: GoReleaser
 
-on:
-  push:
-    tags:
-      - 'v0*'
-      - 'v1*'
-    branches:
-      - 'main'
-  pull_request:
-    branches:
-      - 'main'
-
+on: push
 permissions:
   contents: write
 
@@ -20,7 +10,7 @@ env:
 
 jobs:
   goreleaser:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:

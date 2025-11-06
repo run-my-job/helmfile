@@ -7,7 +7,7 @@ on:
 
 jobs:
   cleanup-cache:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - run: |
           gh extension install actions/gh-actions-cache

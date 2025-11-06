@@ -1,16 +1,10 @@
 name: Go
 
-on:
-  push:
-    branches: [ main ]
-    paths-ignore: [ '**.md', '**/docs/**' ]
-  pull_request:
-    branches: [ main ]
-    paths-ignore: [ '**.md', '**/docs/**' ]
+on: push
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -23,7 +17,7 @@ jobs:
           version: v2.1.6
 
   tests:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,7 +41,7 @@ jobs:
 
   integration_tests:
     needs: tests
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         include:
@@ -120,7 +114,7 @@ jobs:
 
   e2e_tests:
     needs: tests
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
